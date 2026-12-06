@@ -1,0 +1,10 @@
+{
+  "name": "silicon-zero",
+  "version": "1.0.0",
+  "description": "SILICON ZERO — Interactive Assembly Language Game, CPU Simulator & Labs",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

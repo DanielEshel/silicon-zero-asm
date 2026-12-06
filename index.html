@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SILICON ZERO — Interactive Assembly Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-chip">SZ-16</span>
+          <span class="brand-title">Silicon Zero</span>
+        </div>
+        <button class="btn-soft" id="btn-drawer-toggle">
+          <span id="drawer-toggle-label">☰ Levels</span>
+        </button>
+      </div>
+
+      <nav class="mode-nav" id="mode-nav" aria-label="Primary modes">
+        <button class="mode-btn active" data-mode="campaign">Learn <span class="badge" id="nav-progress">0/27</span></button>
+        <button class="mode-btn" data-mode="labs">Labs</button>
+        <button class="mode-btn" data-mode="sandbox">Sandbox</button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="rank-pill" id="rank-pill" title="Earn XP by completing levels">
+          <span class="rank-name" id="rank-name">Transistor</span>
+          <span class="rank-xp" id="rank-xp">0 XP</span>
+        </div>
+        <button class="btn-soft" id="btn-manual">Manual</button>
+        <button class="btn-icon" id="btn-sound" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+      </div>
+    </header>
+
+    <!-- 2-PANEL WORKBENCH (Learn & Sandbox) -->
+    <main class="workbench" id="workbench-view">
+      <!-- PANEL 1: CODE WORKSPACE -->
+      <section class="panel panel-editor" aria-label="Code Editor">
+        <div class="goal-strip" id="goal-strip"></div>
+
+        <div class="exec-toolbar">
+          <div class="exec-group">
+            <button class="btn-tool primary" id="btn-step" title="Step 1 Instruction (F10)">Step</button>
+            <button class="btn-tool" id="btn-run" title="Run / Pause Program">▶ Run</button>
+            <button class="btn-tool" id="btn-step-back" title="Step Backward" disabled>↩ Back</button>
+            <button class="btn-tool" id="btn-reset" title="Reset CPU">Reset</button>
+          </div>
+          <div class="exec-group">
+            <select id="speed-select" class="speed-select" title="CPU Clock Speed" aria-label="CPU Clock Speed">
+              <option value="500">Slow</option>
+              <option value="160" selected>Normal</option>
+              <option value="40">Fast</option>
+              <option value="0">Instant</option>
+            </select>
+            <button class="btn-verify" id="btn-test" title="Run all test cases">✓ Check</button>
+          </div>
+        </div>
+
+        <div id="status-banner" class="status-banner hidden"></div>
+        <div id="editor-mount" class="editor-mount"></div>
+      </section>
+
+      <!-- PANEL 2: SINGLE-FOCUS INSPECTOR (Lesson / CPU / Screen & RAM / Tests) -->
+      <section class="panel panel-focus" aria-label="Focus Inspector">
+        <div class="focus-tabs" id="focus-tabs"></div>
+        <div class="focus-body" id="focus-body"></div>
+      </section>
+    </main>
+
+    <!-- SINGLE-PANEL HARDWARE LABS -->
+    <section class="labs-view hidden" id="labs-view" aria-label="Hardware Labs"></section>
+
+    <!-- SLIDE-OVER LEVEL / EXAMPLE PICKER DRAWER -->
+    <div id="picker-overlay" class="drawer-overlay">
+      <div class="drawer-backdrop" id="picker-backdrop"></div>
+      <aside class="drawer-sheet drawer-left" aria-label="Level and Example Picker">
+        <div class="drawer-head">
+          <div>
+            <h3 id="picker-title">Campaign Levels</h3>
+            <p class="muted" id="picker-sub">Pick any chapter or level to jump right in</p>
+          </div>
+          <button class="btn-icon" id="picker-close" aria-label="Close">✕</button>
+        </div>
+        <div class="drawer-body" id="picker-body"></div>
+      </aside>
+    </div>
+
+    <!-- SLIDE-OVER ISA REFERENCE MANUAL DRAWER -->
+    <div id="ref-drawer-mount" class="drawer-overlay"></div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
